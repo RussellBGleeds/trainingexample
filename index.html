@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Work Item Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DevOps Work Item Generator</h1>
+            <p class="subtitle">Transform your ideas into a structured DevOps roadmap</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2>Enter Your Items</h2>
+                <p class="helper-text">Enter your requirements, features, or ideas (one per line or comma-separated)</p>
+
+                <textarea
+                    id="itemsInput"
+                    placeholder="Example:&#10;User Authentication&#10;Payment Processing&#10;Dashboard Analytics&#10;Email Notifications&#10;Mobile App Support"
+                    rows="10"
+                ></textarea>
+
+                <div class="options-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="autoAssignTasks" checked>
+                        Automatically generate tasks for each user story
+                    </label>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="includePriority" checked>
+                        Assign priorities (High, Medium, Low)
+                    </label>
+                </div>
+
+                <button id="generateBtn" class="btn btn-primary">
+                    Generate DevOps Roadmap
+                </button>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-header">
+                    <h2>Generated Work Items</h2>
+                    <button id="downloadBtn" class="btn btn-secondary">
+                        Download CSV
+                    </button>
+                </div>
+
+                <!-- Summary Stats -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number" id="epicCount">0</div>
+                        <div class="stat-label">Epics</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="featureCount">0</div>
+                        <div class="stat-label">Features</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="storyCount">0</div>
+                        <div class="stat-label">User Stories</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="taskCount">0</div>
+                        <div class="stat-label">Tasks</div>
+                    </div>
+                </div>
+
+                <!-- Work Items Display -->
+                <div id="workItemsDisplay" class="work-items-display"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>DevOps Work Item Generator - Export to CSV for easy import into Azure DevOps, Jira, or other platforms</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
